@@ -1,3 +1,5 @@
+;; extends
+
 (heredoc_redirect
   (heredoc_start)
   (comment) @injection.language
