@@ -1,3 +1,5 @@
+require "utils.plugin.jujutsu.command"
+
 return {
   {
     "dlyongemallo/diffview-plus.nvim",
@@ -32,6 +34,8 @@ return {
       { "<leader>jD", function() require("jj.diff").open_vdiff() end, desc = "diff current buffer" },
       { "<leader>jh", function() require("jj.picker").file_history() end, desc = "JJ Picker history" },
       { "<leader>jL", function() require("jj.cmd").log { revisions = "all()" } end, desc = "log all" },
+      { "<leader>je", "<cmd>JEditBlame<CR>", desc = "edit blame" },
+      { "<leader>jE", "<cmd>JEditBlame!<CR>", desc = "edit blame mutable" },
     },
     opts = {
       terminal = {
@@ -54,5 +58,9 @@ return {
         },
       },
     },
+    after = function(spec)
+      require("jj").setup(spec.opts)
+      require("jj.cmd").commit = require("utils.plugin.jujutsu").index_split
+    end,
   },
 }
