@@ -1,4 +1,5 @@
 require "utils.plugin.jujutsu.command"
+require "utils.keymap.icons" { "<leader>j", "n", group = "jujutsu", icon = { icon = "󱗆", color = "blue" } }
 
 return {
   {

@@ -1,4 +1,4 @@
-require("utils.keymap.icons").register("<leader>p", { "n", "x" }, { icon = "󰅇", color = "yellow" })
+require "utils.keymap.icons" { "<leader>p", { "n", "x" }, icon = { icon = "󰅇", color = "yellow" } }
 
 return {
   "gbprod/yanky.nvim",

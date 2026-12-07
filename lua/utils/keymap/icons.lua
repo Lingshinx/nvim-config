@@ -1,11 +1,7 @@
 local mappings = {}
-local index = 1
 
-return {
-  register = function(map, mode, icon)
-    mappings[index] = { map, mode = mode, icon = icon }
-    index = index + 1
-  end,
-
+return setmetatable({
   load = function() require("which-key").add(mappings) end,
-}
+}, {
+  __call = function(_, opts) mappings[#mappings + 1] = opts end,
+})
