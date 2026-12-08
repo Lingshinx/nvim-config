@@ -30,18 +30,34 @@ return {
         ["|"] = { "actions.select", opts = { vertical = true } },
         ["-"] = { "actions.select", opts = { horizontal = true } },
         ["<Tab>"] = { "actions.select", opts = { tab = true } },
-        ["<C-c>"] = { "actions.close", mode = "n" },
-        ["K"] = { "actions.preview", mode = "n" },
-        ["<BS>"] = { "actions.parent", mode = "n" },
-        ["g?"] = { "actions.show_help", mode = "n" },
-        ["gx"] = "actions.open_external",
+        ["`"] = "actions.tcd",
+        ["<C-c>"] = "actions.close",
+        ["K"] = "actions.preview",
+        ["<BS>"] = "actions.parent",
         ["<C-y>"] = "actions.copy_to_system_clipboard",
         ["<C-p>"] = "actions.paste_from_system_clipboard",
+        ["<C-Insert>"] = "actions.yank_entry",
         ["<leader>R"] = "actions.refresh",
-        ["<leader>oh"] = { "actions.open_cwd", mode = "n" },
-        ["<leader>os"] = { "actions.change_sort", desc = "Oil change sort", mode = "n" },
-        ["<leader>uh"] = { "actions.toggle_hidden", desc = "Oil toggle hidden", mode = "n" },
-        ["<leader>or"] = { "actions.toggle_trash", desc = "Oil trash", mode = "n" },
+        ["g?"] = "actions.show_help",
+        ["gx"] = "actions.open_external",
+        ["gs"] = "actions.change_sort",
+        ["g."] = "actions.toggle_hidden",
+        ["gr"] = "actions.toggle_trash",
+        ["<leader>:"] = {
+          "actions.open_cmdline",
+          opts = {
+            shorten_path = true,
+            modify = ":h",
+          },
+          desc = "Open the command line with the current directory as an argument",
+        },
+        ["gd"] = {
+          desc = "Oil toggle detail",
+          callback = function()
+            vim.b.detail = not vim.b.detail
+            require("oil").set_columns(vim.b.detail and { "icon", "permissions", "size", "mtime" } or { "icon" })
+          end,
+        },
         ["<leader>sr"] = {
           desc = "Search / Replace",
           callback = function()
@@ -59,28 +75,7 @@ return {
             end
           end,
         },
-        ["<leader>od"] = {
-          desc = "Oil toggle detail",
-          callback = function()
-            vim.b.detail = not vim.b.detail
-            require("oil").set_columns(vim.b.detail and { "icon", "permissions", "size", "mtime" } or { "icon" })
-          end,
-        },
-        ["<c-\\>"] = {
-          desc = "Terminal",
-          callback = function()
-            Snacks.terminal.toggle(nil, {
-              cwd = require("oil").get_current_dir(0),
-              win = {
-                style = "minimal",
-                position = "right",
-                wo = {
-                  winhighlight = "NormalFloat:Normal,FloatBorder:Normal",
-                },
-              },
-            })
-          end,
-        },
+        ["<c-\\>"] = "open_terminal",
         ["<leader>fz"] = {
           desc = "Zoxide",
           callback = function()
