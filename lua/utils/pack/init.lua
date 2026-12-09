@@ -46,8 +46,8 @@ local function parse_pack(spec)
   end
   if spec.name then name = spec.name end
   if spec.version then version = spec.version end
-  if url == nil then error(("url not specified in %s"):format(vim.inspect(spec))) end
-  if name == nil then error(("name not specified in %s"):format(vim.inspect(spec))) end
+  assert(url, ("url not specified in %s"):format(vim.inspect(spec)))
+  assert(name, ("name not specified in %s"):format(vim.inspect(spec)))
   return url, name, version
 end
 
