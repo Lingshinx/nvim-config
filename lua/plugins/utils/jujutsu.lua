@@ -1,5 +1,5 @@
 require "utils.plugin.jujutsu.command"
-require "utils.keymap.icons" { "<leader>j", group = "jujutsu", icon = { icon = "󱗆", color = "blue" } }
+-- require "utils.keymap.icons" { "<leader>j", group = "jujutsu", icon = { icon = "󱗆", color = "blue" } }
 
 return {
   {
@@ -16,6 +16,8 @@ return {
   {
     "nicolasgb/jj.nvim",
     keys = {
+      icon = true,
+      { "<leader>j", group = "jujutsu", icon = { icon = "󱗆", color = "blue" } },
       { "<leader>jj", function() require("jj.cmd").log() end, desc = "log" },
       { "<leader>jc", function() require("jj.cmd").commit() end, desc = "commit" },
       { "<leader>jd", function() require("jj.cmd").describe() end, desc = "describe" },

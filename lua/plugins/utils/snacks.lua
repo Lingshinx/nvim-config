@@ -43,8 +43,9 @@ return {
         "<Plug>(ConfigLazygit)",
         function() Snacks.lazygit() end,
       },
-      { "<leader>fs", function() Snacks.scratch() end, desc = "Scratch Buffer" },
-      { "<leader>fS", function() Snacks.scratch.select() end, desc = "Select Scratch" },
+      icon = true,
+      { "<leader>fs", function() Snacks.scratch() end, icon = "󰯂", desc = "Scratch Buffer" },
+      { "<leader>fS", function() Snacks.scratch.select() end, icon = "󰯂", desc = "Select Scratch" },
     },
     ---@module "snacks"
     ---@type snacks.Config

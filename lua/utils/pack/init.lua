@@ -113,6 +113,7 @@ local function merge_spec(left, right)
   return left
 end
 
+local handle_keymap = require "utils.pack.keymap"
 ---@param spec utils.pack.Spec
 function M.register(spec)
   if spec.loaded or spec.enabled == false then return end
@@ -125,6 +126,10 @@ function M.register(spec)
   spec.url = url
   spec.name = name
   spec.version = version
+  if spec.keys and spec.keys.icon then
+    spec.keys.icon = nil
+    spec.keys = handle_keymap(spec.keys)
+  end
 
   if spec_map[name] then
     spec_map[name] = merge_spec(spec_map[name], spec)
