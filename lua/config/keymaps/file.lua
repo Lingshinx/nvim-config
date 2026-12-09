@@ -2,7 +2,7 @@ local config = vim.fn.stdpath "config"
 local dotfile = vim.env.XDG_CONFIG_HOME or "~/.config"
 
 local fn = require "utils.keymaps"
-local pick, file, cmd, plug = fn.pick, fn.file, fn.cmd, fn.config
+local pick, file, cmd = fn.pick, fn.file, fn.cmd
 
 return {
   { "<leader>fn", cmd "enew", desc = "New File" },
@@ -15,6 +15,4 @@ return {
   { "<leader>fp", pick "projects", desc = "Projects" },
   { "<leader>fz", pick "zoxide", desc = "Zoxide" },
   { "<leader><space>", pick "smart", desc = "Files" },
-  { "<leader>fs", plug "SratchOpen", desc = "Toggle Scratch Buffer" },
-  { "<leader>fS", plug "SratchSelect", desc = "Select Scratch Buffer" },
 }
