@@ -16,7 +16,6 @@ M = {
   { ";", ";<c-g>u", mode = "i" },
   { "<C-S-V>", "<cmd>stopinsert<CR>pi", mode = "t", desc = "paste" },
   { "<S-Insert>", "<cmd>stopinsert<CR>pi", mode = "t", desc = "paste" },
-  { "<esc><esc>", cmd "stopinsert", mode = "t", desc = "which_key_ignore" },
 
   -- better up/down
   { "j", "v:count == 0 ? 'gj' : 'j'", desc = "Down", expr = true, silent = true, mode = { "n", "x" } },
@@ -52,14 +51,20 @@ M = {
 
   { "<leader>n", plug "Notifications", desc = "Notifications" },
   { "<leader>qq", cmd "quitall", desc = "Quit All" },
-  { [[<C-\>]], plug "OpenTerminal", desc = "ToggleTerm" },
 
   { "M", "mX", desc = "Mark" },
   { "gM", "`X", desc = "Goto Mark" },
   { "M", "`X", desc = "Goto Mark", mode = { "o", "x" } },
   { "<leader>um", cmd "delm!", desc = "Delete Marks" },
 
-  { [[<C-\>]], plug "OpenTerminal", desc = "Toggle Term", mode = { "n", "t", "i", "x" } },
+  { [[<C-\>]], plug "ToggleTerminal", desc = "Toggle", mode = { "n", "t", "i", "x" } },
+  { "<C-esc><C-esc>", cmd "stopinsert", mode = "t", desc = "which_key_ignore" },
+  { "<leader>t", group = "terminal", icon = { icon = "", color = "green" } },
+  { "<leader>t-", plug "OpenTerminalSplit", desc = "Split" },
+  { "<leader>t|", plug "OpenTerminalVertical", desc = "Vertical" },
+  { "<leader>tt", plug "OpenTerminalTab", desc = "Tab" },
+  { "<leader>tf", plug "OpenTerminalFloat", desc = "Float" },
+  { "<leader>ts", plug "SelectTerminal", desc = "Select" },
 
   {
     "<esc>",

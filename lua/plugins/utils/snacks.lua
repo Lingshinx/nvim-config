@@ -1,6 +1,9 @@
 local map = require "utils.keymaps"
 local plug = map.config
 
+local utils = require "utils.plugin.snacks"
+local terminal = utils.terminal
+
 return {
   {
     "folke/snacks.nvim",
@@ -8,11 +11,16 @@ return {
     cmd = { "Pick", "PickFiles" },
     keys = {
       {
-        plug "OpenTerminal",
-        require("utils.plugin.snacks").open_terminal,
-        desc = "ToggleTerm",
+        plug "ToggleTerminal",
+        terminal.toggle,
+        desc = "Toggle",
         mode = { "n", "i", "x", "t" },
       },
+      { plug "OpenTerminalSplit", terminal.split, desc = "Split" },
+      { plug "OpenTerminalVertical", terminal.vertical, desc = "Vertical" },
+      { plug "OpenTerminalTab", terminal.tab, desc = "Tab" },
+      { plug "OpenTerminalFloat", terminal.float, desc = "Float" },
+      { plug "SelectTerminal", terminal.select, desc = "Select" },
       {
         plug "Notifications",
         function() Snacks.notifier.show_history() end,
@@ -35,7 +43,7 @@ return {
       },
       {
         "K",
-        require("utils.plugin.snacks").hover_image,
+        utils.hover_image,
         desc = "Image hover",
         ft = "markdown",
       },
