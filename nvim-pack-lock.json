@@ -40,6 +40,10 @@
       "rev": "dc65a4b02b8d556317f1bb9a4fbf9a5d608369cb",
       "src": "https://github.com/dlyongemallo/diffview-plus.nvim"
     },
+    "direnv.nvim": {
+      "rev": "9258f9f10c4c729d8296fce0e3ecb12543daad06",
+      "src": "https://github.com/notashelf/direnv.nvim"
+    },
     "flash.nvim": {
       "rev": "5f0f270fdc7c5b0c21d903ee85b9cb06f2ac636a",
       "src": "https://github.com/folke/flash.nvim"
