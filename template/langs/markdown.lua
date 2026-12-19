@@ -11,6 +11,10 @@ return {
       ft = "markdown",
       opts = {
         render_modes = { "n", "c", "t", "V" },
+        anti_conceal = {
+          above = 1,
+          below = 1,
+        },
         code = {
           sign = false,
           width = "block",
